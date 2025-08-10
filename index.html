@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pake Framework — Unlock Full iOS</title>
+<style>
+  :root{
+    --accent:#007aff;
+    --bg:#f7f7f8;
+    --card:#fff;
+    --muted:#8e8e93;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    background:var(--bg);
+    color:#000;
+    padding:0;
+  }
+  .wrap{ max-width:720px; margin:0 auto; padding:18px; }
+
+  /* Header */
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    background:#f5f6f8;
+    border-bottom:1px solid rgba(0,0,0,0.04);
+  }
+  .header-left{ display:flex; align-items:center; gap:12px; font-weight:600; font-size:18px; }
+  .stack-icon{ width:28px; height:28px; color:var(--accent); }
+  .plus{ color:var(--accent); font-size:26px; font-weight:600; }
+
+  /* Main cell */
+  .cell{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--card); padding:18px 16px; border-bottom:1px solid rgba(0,0,0,0.04); }
+  .cell-left{ display:flex; align-items:center; gap:12px; }
+  .icon-box{ width:46px; height:46px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(180deg,#eef0f3,#e6e7e9); }
+  .cell-title{ display:flex; flex-direction:column; }
+  .cell-title .h{ font-weight:700; font-size:18px; letter-spacing:0.2px; }
+  .cell-title .sub{ font-size:14px; color:var(--muted); margin-top:6px; }
+
+  /* main visual toggle (clickable cell) */
+  .visual-toggle{ width:54px; height:32px; border-radius:999px; padding:4px; display:flex; align-items:center; transition:background .18s, box-shadow .18s; cursor:pointer; background:#fff; border:1px solid rgba(0,0,0,0.06); }
+  .visual-toggle .dot{ width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.18); transform:translateX(0); transition:transform .18s; }
+  .cell.active .visual-toggle{ background:var(--accent); box-shadow:0 8px 30px rgba(0,122,255,0.12); }
+  .cell.active .visual-toggle .dot{ transform:translateX(22px); background:#fff; }
+
+  /* Menu list */
+  .menu{ max-height:0; overflow:hidden; transition:max-height .32s cubic-bezier(.2,.9,.3,1), padding .25s; padding:0 0; background:var(--card); }
+  .menu.open{ padding:12px 0; max-height:500px; }
+
+  .menu-item{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-top:1px solid rgba(0,0,0,0.02); }
+  .menu-left{ display:flex; align-items:center; gap:12px; }
+  .avatar-large{ width:62px; height:62px; border-radius:50%; background:radial-gradient(circle at center,#e6e6e8,#d3d3d6); display:grid; place-items:center; position:relative; }
+  .avatar-large svg{ width:36px; height:36px; color:var(--accent); position:absolute; left:12px; top:6px; } /* small crosshair overlay */
+  .plus-circle{ width:44px; height:44px; border-radius:10px; display:grid; place-items:center; border:2px solid var(--accent); background:#fff; color:var(--accent); }
+  .menu-title{ font-weight:700; font-size:16px; }
+  .menu-sub{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+  /* item small switch */
+  .switch{ position:relative; width:46px; height:28px; display:inline-block; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .slider{ position:absolute; inset:0; background:#e9e9ea; border-radius:999px; transition:background .18s; }
+  .slider::before{ content:""; position:absolute; left:2px; bottom:2px; width:24px; height:24px; background:#fff; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,0.25); transition: transform .18s; }
+  .switch input:checked + .slider{ background:var(--accent); }
+  .switch input:checked + .slider::before{ transform: translateX(18px); }
+
+  /* small touches */
+  .muted-line{ height:10px; background:linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.01)); margin:8px 16px 0; border-radius:4px; }
+  @media(max-width:420px){ .wrap{ padding:12px } .cell-title .h{ font-size:16px } .menu-title{ font-size:16px } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="header-left">
+        <!-- stack icon SVG -->
+        <svg class="stack-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+          <path d="M12 3 3 8l9 5 9-5-9-5z" fill="currentColor"/>
+          <path d="M3 11l9 5 9-5" fill="currentColor" opacity="0.14"/>
+        </svg>
+        <div>Pake Framework</div>
+      </div>
+      <div class="plus">＋</div>
+    </header>
+
+    <!-- main toggle cell -->
+    <div class="cell" id="mainCell" role="button" tabindex="0" aria-pressed="false">
+      <div class="cell-left">
+        <div class="icon-box" aria-hidden="true">
+          <!-- unlock icon SVG -->
+          <svg viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M17 10V7a5 5 0 0 0-10 0v3" />
+            <rect x="4" y="10" width="16" height="10" rx="2" />
+            <circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="cell-title">
+          <div class="h">UNLOCK FULL IOS</div>
+          <div class="sub">Hoạt Động IOS15-18.6</div>
+        </div>
+      </div>
+
+      <div class="visual-toggle" id="visualToggle" aria-hidden="true">
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <div class="muted-line" aria-hidden="true"></div>
+
+    <!-- sliding menu -->
+    <div class="menu" id="menuList" aria-hidden="true">
+      <!-- Aimbot 360 -->
+      <div class="menu-item">
+        <div class="menu-left">
+          <div class="avatar-large" aria-hidden="true">
+            <!-- concentric circle as background -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g"><stop offset="55%" stop-color="#e2e2e4"/><stop offset="100%" stop-color="#d0d0d3"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/></svg>
+            <!-- small crosshair overlay -->
+            <svg viewBox="0 0 24 24" width="26" height="26" xmlns="http://www.w3.org/2000/svg" style="color:var(--accent); position:absolute; left:8px; top:6px;" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <div>
+            <div class="menu-title">Aimbot 360</div>
+            <div class="menu-sub">&nbsp;</div>
+          </div>
+        </div>
+        <label class="switch">
+          <input class="itemSwitch" type="checkbox" aria-label="Aimbot switch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Panel Lite -->
+      <div class="menu-item">
+        <div class="menu-left">
+          <div class="plus-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" style="color:var(--accent)"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="#fff"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="menu-title">Panel Lite</div>
+            <div class="menu-sub">1.0</div>
+          </div>
+        </div>
+        <label class="switch">
+          <input class="itemSwitch" type="checkbox" aria-label="Panel switch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+const mainCell = document.getElementById('mainCell');
+const menuList = document.getElementById('menuList');
+
+function setActive(on){
+  mainCell.classList.toggle('active', on);
+  menuList.classList.toggle('open', on);
+  mainCell.setAttribute('aria-pressed', on ? 'true' : 'false');
+  menuList.setAttribute('aria-hidden', !on);
+}
+
+// toggle when clicking the cell (or visual toggle)
+mainCell.addEventListener('click', (e)=>{
+  // if click was on an inner switch input, ignore
+  const isInput = e.target.closest('input');
+  if(isInput) return;
+  const active = mainCell.classList.contains('active');
+  setActive(!active);
+});
+
+// keyboard accessibility
+mainCell.addEventListener('keydown',(e)=>{
+  if(e.key === 'Enter' || e.key === ' '){
+    e.preventDefault();
+    setActive(!mainCell.classList.contains('active'));
+  }
+});
+
+// item switches: color handled by CSS; add small feedback
+document.querySelectorAll('.itemSwitch').forEach(s=>{
+  s.addEventListener('change', (e)=>{
+    const p = e.target.closest('.menu-item');
+    if(e.target.checked){
+      p.animate([{ transform: 'scale(0.995)' }, { transform: 'scale(1)' }], { duration: 150 });
+    }
+  });
+});
+</script>
+</body>
+</html>
